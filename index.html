@@ -216,6 +216,17 @@ mark{background:#fef08a;padding:0 2px;border-radius:3px}
   .hero .right{margin-left:0;width:100%}
 }
 
+/* ---------- 彩蛋 ---------- */
+.egg-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.egg-emoji{position:absolute;top:-70px;line-height:1;animation:eggFall linear forwards;filter:drop-shadow(0 2px 4px rgba(0,0,0,.15))}
+@keyframes eggFall{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(112vh) rotate(360deg)}}
+.egg-rainbow{position:fixed;left:0;right:0;top:0;height:16px;
+  background:linear-gradient(90deg,#ff0000,#ff9a00,#ffee00,#00c853,#00b0ff,#3d5afe,#d500f9);
+  animation:eggFade 4.5s ease forwards;box-shadow:0 2px 14px rgba(0,0,0,.15)}
+@keyframes eggFade{0%{opacity:0}8%{opacity:1}70%{opacity:.9}100%{opacity:0}}
+@keyframes eggShake{0%,100%{transform:translate(0,0)}15%{transform:translate(-7px,4px)}30%{transform:translate(7px,-4px)}45%{transform:translate(-5px,3px)}60%{transform:translate(5px,-3px)}75%{transform:translate(-3px,2px)}}
+body.egg-shake{animation:eggShake .55s ease}
+
 </style>
 </head>
 <body>
@@ -660,9 +671,41 @@ function hasBlock(block, b){
   return block.split(/[–\-—~]/).some(function(x){ return x.trim() === b; });
 }
 
+
+/* ---------- 彩蛋 ---------- */
+var EGGS = {'代红飞':'rainbow', '朱政荣':'bomb'};
+function eggLaunch(kind){
+  if(document.getElementById('eggLayer')) return;
+  var layer = document.createElement('div');
+  layer.className = 'egg-layer'; layer.id = 'eggLayer';
+  var n = 46;
+  for(var i=0;i<n;i++){
+    var e = document.createElement('div');
+    e.className = 'egg-emoji';
+    e.textContent = kind === 'rainbow' ? '🌈' : '💣';
+    e.style.left = (Math.random()*100) + 'vw';
+    e.style.fontSize = (16 + Math.random()*30) + 'px';
+    e.style.animationDuration = (2.2 + Math.random()*2.8) + 's';
+    e.style.animationDelay = (Math.random()*1.3) + 's';
+    layer.appendChild(e);
+  }
+  if(kind === 'rainbow'){
+    var band = document.createElement('div');
+    band.className = 'egg-rainbow';
+    layer.appendChild(band);
+  }
+  document.body.appendChild(layer);
+  if(kind === 'bomb'){
+    document.body.classList.add('egg-shake');
+    setTimeout(function(){ document.body.classList.remove('egg-shake'); }, 700);
+  }
+  setTimeout(function(){ if(layer.parentNode) layer.parentNode.removeChild(layer); }, 8000);
+}
+
 /* ---------- 视图：搜索 ---------- */
 function renderSearch(q){
   var k = (q||'').trim();
+  if(EGGS[k]) eggLaunch(EGGS[k]);
   var h = '<h1 class="page">搜索：' + esc(k) + '</h1>';
   if(!k){ $('#main').innerHTML = h + '<div class="empty">输入关键词，例如「世界遗产」「行政复议」「GDP」</div>'; return; }
   var kl = k.toLowerCase();
@@ -821,7 +864,6 @@ if ('serviceWorker' in navigator) {
   }
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__ip = e; addBtn(); });
   window.addEventListener('appinstalled', function(){ if(btn) btn.textContent = '✅ 已安装'; });
-  /* 已安装（standalone）时不再显示 */
   if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
     document.documentElement.classList.add('standalone');
   }
