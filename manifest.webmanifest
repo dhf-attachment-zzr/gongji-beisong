@@ -1,0 +1,32 @@
+{
+ "name": "公基常识背诵站",
+ "short_name": "公基背诵",
+ "description": "公基常识 108 专题 + 系统理论课 86 节，按艾宾浩斯记忆曲线自动复习",
+ "lang": "zh-CN",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f4f6f9",
+ "theme_color": "#2563eb",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
