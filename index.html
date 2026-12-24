@@ -412,9 +412,13 @@ var CI_LOADING = {idiom: false, word: false};
 function ciLoad(kind){
   if(CI_LOADED[kind]) return Promise.resolve();
   if(CI_LOADING[kind]) return CI_LOADING[kind];
-  var url = './' + (kind === 'idiom' ? 'idioms' : 'words') + '.json';
-  CI_LOADING[kind] = fetch(url).then(function(r){ return r.ok ? r.json() : null; }).then(function(arr){
-    if(!arr || !arr.length) return;
+  var base = (kind === 'idiom' ? 'idioms' : 'words');
+  var urls = ['./' + base + '-1.json', './' + base + '-2.json'];
+  CI_LOADING[kind] = Promise.all(urls.map(function(u){
+    return fetch(u).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; });
+  })).then(function(parts){
+    var arr = (parts[0]||[]).concat(parts[1]||[]);
+    if(!arr.length){ CI_LOADING[kind] = null; return; }
     if(kind === 'idiom'){ DATA.idioms = arr; } else { DATA.words = arr; }
     CI[kind] = {};
     arr.forEach(function(e){ CI[kind][e.w] = e; });
@@ -1703,6 +1707,8 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 </body>
+</html>
+
 </html>
 
 </html>
