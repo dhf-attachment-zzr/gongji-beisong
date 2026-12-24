@@ -1,4 +1,4 @@
-const CACHE = 'gongji-app-v13';
+const CACHE = 'gongji-app-v14';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 /* 安装：强制绕过 HTTP 缓存拿最新文件 */
@@ -34,7 +34,7 @@ self.addEventListener('fetch', e => {
   const isDoc = req.mode === 'navigate' || req.destination === 'document';
   if (isDoc) {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(new Request(req.url, {cache: 'no-store'})).then(res => {
         try {
           if (res && res.status === 200) {
             const copy = res.clone();
