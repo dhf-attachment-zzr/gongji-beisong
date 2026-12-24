@@ -1,4 +1,4 @@
-const CACHE = 'gongji-app-v8';
+const CACHE = 'gongji-app-v9';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 self.addEventListener('install', e => {
