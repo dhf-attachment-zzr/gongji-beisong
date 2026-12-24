@@ -1,4 +1,4 @@
-const CACHE = 'gongji-app-v21';
+const CACHE = 'gongji-app-v22';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 /* 安装：强制绕过 HTTP 缓存拿最新文件 */
